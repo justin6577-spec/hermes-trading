@@ -39,9 +39,10 @@ log = logging.getLogger("hermes")
 
 def load_config() -> dict:
     """Load configuration from environment variables."""
+    # Support both old and new env var names
     return {
         "exchange": os.getenv("EXCHANGE", "kraken"),
-        "symbol": os.getenv("SYMBOL", "BTC/USD"),
+        "symbol": os.getenv("TRADING_ASSET") or os.getenv("SYMBOL", "BTC/USD"),
         "timeframe": os.getenv("TIMEFRAME", "1h"),
         "lookback": int(os.getenv("LOOKBACK", "100")),
         "ema_fast": int(os.getenv("EMA_FAST", "12")),
@@ -50,13 +51,15 @@ def load_config() -> dict:
         "rsi_overbought": float(os.getenv("RSI_OVERBOUGHT", "70")),
         "rsi_oversold": float(os.getenv("RSI_OVERSOLD", "30")),
         "macd_signal": int(os.getenv("MACD_SIGNAL", "9")),
-        "trade_amount_usd": float(os.getenv("TRADE_AMOUNT_USD", "0")),
-        "paper_trading": os.getenv("PAPER_TRADING", "true").lower() == "true",
+        "trade_amount_usd": float(os.getenv("TRADE_USDT") or os.getenv("TRADE_AMOUNT_USD", "0")),
+        "paper_trading": os.getenv("LIVE_TRADING", "false").lower() != "true",
         "news_enabled": os.getenv("NEWS_ENABLED", "false").lower() == "true",
         "news_api_key": os.getenv("NEWS_API_KEY", ""),
         "kraken_api_key": os.getenv("KRAKEN_API_KEY", ""),
-        "kraken_secret": os.getenv("KRAKEN_SECRET", ""),
+        "kraken_secret": os.getenv("KRAKEN_API_SECRET") or os.getenv("KRAKEN_SECRET", ""),
         "kraken_passphrase": os.getenv("KRAKEN_PASSPHRASE", ""),
+        "telegram_token": os.getenv("TELEGRAM_BOT_TOKEN", ""),
+        "telegram_chat_id": os.getenv("TELEGRAM_CHAT_ID", ""),
         "state_dir": os.getenv("STATE_DIR", "/app/state"),
         "log_level": os.getenv("LOG_LEVEL", "INFO"),
     }
