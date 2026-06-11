@@ -1,1 +1,1 @@
-hermes_trading
+# Hermes Trading Bot package
