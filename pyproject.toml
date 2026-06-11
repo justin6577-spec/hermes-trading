@@ -1,0 +1,26 @@
+[project]
+name = "hermes-trading"
+version = "0.2.0"
+description = "Hermes Crypto Trading Bot - Kraken BTC/ETH/SOL"
+requires-python = ">=3.11"
+dependencies = [
+    "ccxt>=4.5.0",
+    "pandas>=3.0.0",
+    "peewee>=4.0.0",
+    "aiohttp>=3.14.0",
+    "beautifulsoup4>=4.14.0",
+    "yfinance>=1.4.0",
+    "curl-cffi>=0.15.0",
+    "rich>=15.0.0",
+    "pyyaml>=6.0.0",
+    "numpy>=2.4.0",
+    "aiodns>=4.0.0",
+    "multitasking>=0.0.13",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[tool.setuptools.packages.find]
+include = ["hermes_trading*"]
