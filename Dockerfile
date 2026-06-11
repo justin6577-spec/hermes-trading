@@ -2,9 +2,6 @@
 # Free crypto trading bot for Kraken (BTC, ETH, SOL)
 # Uses technical analysis (EMA, RSI, MACD, Bollinger Bands) for signals
 
-# Build: docker build -t hermes-trading .
-# Run: docker run -e KRAKEN_API_KEY=xxx -e KRAKEN_SECRET=xxx hermes-trading
-
 FROM docker.io/library/python:3.11-slim
 
 WORKDIR /app
@@ -15,11 +12,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-# Install uv (fast Python package manager)
+# Install uv (fast Python package manager) and add to PATH
+ENV PATH="/root/.local/bin:$PATH"
 RUN curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # Copy project files
-COPY pyproject.toml README.md uv.lock* ./
+COPY pyproject.toml README.md ./
 COPY hermes_trading ./hermes_trading
 COPY state ./state_seed
 
